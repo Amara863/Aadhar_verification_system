@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aadhaar Verification System | UIDAI</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Noto+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- TOP HEADER BAR -->
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <span><i class="fa fa-phone"></i> 1947 (Toll Free)</span>
+    <span><i class="fa fa-envelope"></i> help@uidai.gov.in</span>
+    <span class="skip-link">Skip to Main Content | Screen Reader Access</span>
+  </div>
+</div>
+
+<!-- MAIN HEADER -->
+<header class="main-header">
+  <div class="header-inner">
+    <div class="logo-area">
+      <div class="emblem">
+        <div class="emblem-circle">
+          <span class="emblem-icon">🇮🇳</span>
+        </div>
+      </div>
+      <div class="logo-text">
+        <h1>UIDAI</h1>
+        <p>Unique Identification Authority of India</p>
+        <p class="gov-label">Government of India</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="aadhaar-brand">
+        <div class="aadhaar-logo-box">
+          <span class="aadhaar-symbol">ā</span>
+          <span class="aadhaar-word">Aadhaar</span>
+        </div>
+        <p>mera Aadhaar, meri pehchaan</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV BAR -->
+<nav class="main-nav">
+  <ul>
+    <li class="active"><a href="#">🏠 Home</a></li>
+    <li><a href="#">👤 My Aadhaar</a></li>
+    <li><a href="#">🔗 Aadhaar Ecosystem</a href></li>
+    <li><a href="#">📋 About UIDAI</a></li>
+    <li><a href="#">📞 Contact</a></li>
+  </ul>
+  <div class="lang-switch">
+    <button onclick="switchLang('en')" id="btn-en" class="active">EN</button>
+    <button onclick="switchLang('hi')" id="btn-hi">हि</button>
+  </div>
+</nav>
+
+<!-- HERO BANNER -->
+<div class="hero-banner">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🔒 Secure & Trusted</div>
+    <h2 id="hero-title">Aadhaar Verification Portal</h2>
+    <p id="hero-sub">Verify Aadhaar identity securely using OTP-based authentication — powered by UIDAI infrastructure.</p>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-box"><span class="stat-num">138 Cr+</span><span class="stat-label">Enrolled</span></div>
+    <div class="stat-box"><span class="stat-num">99.9%</span><span class="stat-label">Uptime</span></div>
+    <div class="stat-box"><span class="stat-num">256-bit</span><span class="stat-label">Encrypted</span></div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+
+  <!-- LEFT PANEL: FORM -->
+  <section class="form-panel">
+    <div class="panel-header">
+      <div class="panel-icon"><i class="fa fa-fingerprint"></i></div>
+      <div>
+        <h3 id="form-title">Verify Aadhaar</h3>
+        <p id="form-sub">Enter your 12-digit Aadhaar number to proceed</p>
+      </div>
+    </div>
+
+    <!-- STEP INDICATOR -->
+    <div class="steps">
+      <div class="step active" id="step1-dot"><span>1</span><label>Enter Aadhaar</label></div>
+      <div class="step-line"></div>
+      <div class="step" id="step2-dot"><span>2</span><label>Verify OTP</label></div>
+      <div class="step-line"></div>
+      <div class="step" id="step3-dot"><span>3</span><label>Result</label></div>
+    </div>
+
+    <!-- STEP 1: AADHAAR INPUT -->
+    <div id="step1" class="step-content active">
+      <div class="form-group">
+        <label for="aadhaar_num" id="lbl-aadhaar">Aadhaar Number <span class="req">*</span></label>
+        <div class="input-wrapper">
+          <i class="fa fa-id-card input-icon"></i>
+          <input type="text" id="aadhaar_num" maxlength="14" placeholder="XXXX XXXX XXXX" oninput="formatAadhaar(this)" autocomplete="off"/>
+        </div>
+        <span class="hint" id="hint-aadhaar">12-digit number on your Aadhaar card</span>
+        <span class="error" id="err-aadhaar"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="name_input" id="lbl-name">Full Name (as on Aadhaar) <span class="req">*</span></label>
+        <div class="input-wrapper">
+          <i class="fa fa-user input-icon"></i>
+          <input type="text" id="name_input" placeholder="Enter your full name"/>
+        </div>
+        <span class="error" id="err-name"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="dob_input" id="lbl-dob">Date of Birth <span class="req">*</span></label>
+        <div class="input-wrapper">
+          <i class="fa fa-calendar input-icon"></i>
+          <input type="date" id="dob_input"/>
+        </div>
+        <span class="error" id="err-dob"></span>
+      </div>
+
+      <div class="form-group">
+        <label id="lbl-gender">Gender <span class="req">*</span></label>
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="gender" value="M"/> Male</label>
+          <label class="radio-label"><input type="radio" name="gender" value="F"/> Female</label>
+          <label class="radio-label"><input type="radio" name="gender" value="T"/> Transgender</label>
+        </div>
+        <span class="error" id="err-gender"></span>
+      </div>
+
+      <div class="captcha-box">
+        <div class="captcha-display" id="captcha-display"></div>
+        <button type="button" class="refresh-btn" onclick="generateCaptcha()"><i class="fa fa-refresh"></i></button>
+        <input type="text" id="captcha-input" placeholder="Enter captcha" maxlength="6"/>
+      </div>
+      <span class="error" id="err-captcha"></span>
+
+      <div class="consent-box">
+        <label class="checkbox-label">
+          <input type="checkbox" id="consent"/>
+          <span id="lbl-consent">I consent to share my Aadhaar data for verification purposes as per UIDAI guidelines.</span>
+        </label>
+      </div>
+      <span class="error" id="err-consent"></span>
+
+      <button class="btn-primary" onclick="sendOTP()" id="send-otp-btn">
+        <i class="fa fa-paper-plane"></i> <span id="btn-otp-text">Send OTP to Registered Mobile</span>
+      </button>
+    </div>
+
+    <!-- STEP 2: OTP VERIFICATION -->
+    <div id="step2" class="step-content">
+      <div class="otp-info-box">
+        <i class="fa fa-mobile-alt"></i>
+        <p id="otp-sent-msg">OTP has been sent to your registered mobile number ending with <strong id="masked-mobile">XXXXXX</strong></p>
+      </div>
+
+      <div class="form-group">
+        <label id="lbl-otp">Enter OTP <span class="req">*</span></label>
+        <div class="otp-boxes">
+          <input class="otp-box" type="text" maxlength="1" id="o1" oninput="moveOTP(this,'o2')"/>
+          <input class="otp-box" type="text" maxlength="1" id="o2" oninput="moveOTP(this,'o3')" onkeydown="backOTP(event,this,'o1')"/>
+          <input class="otp-box" type="text" maxlength="1" id="o3" oninput="moveOTP(this,'o4')" onkeydown="backOTP(event,this,'o2')"/>
+          <input class="otp-box" type="text" maxlength="1" id="o4" oninput="moveOTP(this,'o5')" onkeydown="backOTP(event,this,'o3')"/>
+          <input class="otp-box" type="text" maxlength="1" id="o5" oninput="moveOTP(this,'o6')" onkeydown="backOTP(event,this,'o4')"/>
+          <input class="otp-box" type="text" maxlength="1" id="o6" oninput="moveOTP(this,null)" onkeydown="backOTP(event,this,'o5')"/>
+        </div>
+        <span class="error" id="err-otp"></span>
+      </div>
+
+      <div class="timer-row">
+        <span id="timer-text">OTP expires in <strong id="countdown">05:00</strong></span>
+        <button class="resend-btn" id="resend-btn" onclick="resendOTP()" disabled>Resend OTP</button>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-secondary" onclick="goBack()"><i class="fa fa-arrow-left"></i> Back</button>
+        <button class="btn-primary" onclick="verifyOTP()"><i class="fa fa-shield-alt"></i> <span id="btn-verify-text">Verify OTP</span></button>
+      </div>
+    </div>
+
+    <!-- STEP 3: RESULT -->
+    <div id="step3" class="step-content">
+      <div id="result-box"></div>
+      <div class="btn-row" style="margin-top:20px">
+        <button class="btn-secondary" onclick="resetForm()"><i class="fa fa-redo"></i> New Verification</button>
+        <button class="btn-primary" onclick="downloadReport()"><i class="fa fa-download"></i> Download Report</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- RIGHT PANEL: INFO -->
+  <aside class="info-panel">
+    <div class="info-card">
+      <h4><i class="fa fa-info-circle"></i> About This Portal</h4>
+      <p>This portal allows authorized entities to verify Aadhaar numbers using the UIDAI-standard OTP-based authentication system.</p>
+    </div>
+
+    <div class="info-card security-card">
+      <h4><i class="fa fa-lock"></i> Security Features</h4>
+      <ul>
+        <li><i class="fa fa-check"></i> 256-bit SSL Encryption</li>
+        <li><i class="fa fa-check"></i> OTP-based 2FA</li>
+        <li><i class="fa fa-check"></i> CAPTCHA Protection</li>
+        <li><i class="fa fa-check"></i> Audit Log Maintained</li>
+        <li><i class="fa fa-check"></i> No data stored post-verification</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h4><i class="fa fa-question-circle"></i> Need Help?</h4>
+      <div class="help-item"><i class="fa fa-phone"></i> 1947 (Toll-Free)</div>
+      <div class="help-item"><i class="fa fa-envelope"></i> help@uidai.gov.in</div>
+      <div class="help-item"><i class="fa fa-globe"></i> www.uidai.gov.in</div>
+    </div>
+
+    <div class="info-card recent-card">
+      <h4><i class="fa fa-history"></i> Recent Verifications</h4>
+      <div id="recent-list">
+        <div class="recent-item"><span class="aadhaar-masked">XXXX XXXX 3421</span><span class="badge success">✓ Verified</span><small>2 min ago</small></div>
+        <div class="recent-item"><span class="aadhaar-masked">XXXX XXXX 8901</span><span class="badge success">✓ Verified</span><small>15 min ago</small></div>
+        <div class="recent-item"><span class="aadhaar-masked">XXXX XXXX 5623</span><span class="badge fail">✗ Failed</span><small>1 hr ago</small></div>
+      </div>
+    </div>
+  </aside>
+
+</main>
+
+<!-- ADMIN DASHBOARD SECTION -->
+<section class="admin-section">
+  <div class="admin-header">
+    <h3><i class="fa fa-tachometer-alt"></i> Admin Dashboard</h3>
+    <button class="btn-outline" onclick="toggleAdmin()">Toggle View</button>
+  </div>
+  <div id="admin-panel">
+    <div class="stats-grid">
+      <div class="stat-card blue"><i class="fa fa-users"></i><div><span id="total-ver">1,247</span><label>Total Verifications</label></div></div>
+      <div class="stat-card green"><i class="fa fa-check-circle"></i><div><span id="success-ver">1,189</span><label>Successful</label></div></div>
+      <div class="stat-card red"><i class="fa fa-times-circle"></i><div><span id="fail-ver">58</span><label>Failed</label></div></div>
+      <div class="stat-card orange"><i class="fa fa-clock"></i><div><span id="today-ver">84</span><label>Today</label></div></div>
+    </div>
+
+    <div class="table-section">
+      <div class="table-toolbar">
+        <input type="text" id="search-log" placeholder="🔍 Search by Aadhaar or Name..." oninput="searchLogs()"/>
+        <select id="filter-status" onchange="filterLogs()">
+          <option value="">All Status</option>
+          <option value="Verified">Verified</option>
+          <option value="Failed">Failed</option>
+        </select>
+        <button class="btn-outline" onclick="exportCSV()"><i class="fa fa-file-csv"></i> Export CSV</button>
+      </div>
+      <div class="table-wrapper">
+        <table id="log-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Aadhaar (Masked)</th>
+              <th>Name</th>
+              <th>Date & Time</th>
+              <th>IP Address</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="log-tbody"></tbody>
+        </table>
+      </div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="main-footer">
+  <div class="footer-grid">
+    <div>
+      <h5>UIDAI</h5>
+      <p>Unique Identification Authority of India<br/>Government of India</p>
+    </div>
+    <div>
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#">Check Aadhaar Status</a></li>
+        <li><a href="#">Update Aadhaar</a></li>
+        <li><a href="#">Download e-Aadhaar</a></li>
+        <li><a href="#">Locate Enrolment Center</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Policies</h5>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Disclaimer</a></li>
+        <li><a href="#">RTI</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Connect</h5>
+      <ul>
+        <li><a href="#">🐦 Twitter</a></li>
+        <li><a href="#">📘 Facebook</a></li>
+        <li><a href="#">▶ YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 UIDAI, Government of India. All rights reserved. | Last Updated: December 2026 | <a href="#">Sitemap</a> | <a href="#">Accessibility</a></p>
+  </div>
+</footer>
+
+<!-- LOADING OVERLAY -->
+<div class="loading-overlay" id="loading">
+  <div class="spinner-box">
+    <div class="spinner"></div>
+    <p id="loading-text">Processing...</p>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div id="modal-content"></div>
+    <button class="btn-primary" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
